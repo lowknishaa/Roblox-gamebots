@@ -10,6 +10,30 @@ const client = new Client({
   ]
 });
 
+client.on("guildMemberAdd", (member) => {
+  const channel = member.guild.channels.cache.find(
+    channel => channel.name === "welcome"
+  );
+client.on("guildMemberAdd", async (member) => {
+  const channel = member.guild.channels.cache.find(
+    ch => ch.name === "welcome" && ch.isTextBased()
+  );
+
+  if (!channel) {
+    console.log("Welcome channel not found!");
+    return;
+  }
+
+  try {
+    await channel.send(
+      `WELCOME ${member}! We're glad you're here!`
+    );
+    console.log(`Welcomed ${member.user.tag}`);
+  } catch (error) {
+    console.error("Welcome message failed:", error);
+  }
+});
+ 
 client.once("ready", () => {
   console.log(`${client.user.tag} is online!`);
 });
