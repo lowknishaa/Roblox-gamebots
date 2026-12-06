@@ -25,13 +25,14 @@ console.log("NEW MEMBER JOINED:", member.user.tag);
   }
 
   try {
-    await channel.send(
-      `WELCOME ${member}! We're glad you're here!`
-    );
-    console.log(`Welcomed ${member.user.tag}`);
-  } catch (error) {
-    console.error("Welcome message failed:", error);
-  }
+   client.on("guildMemberAdd", async (member) => {
+  console.log("NEW MEMBER:", member.user.tag);
+
+  console.log("AVAILABLE CHANNELS:");
+
+  member.guild.channels.cache.forEach(channel => {
+    console.log(channel.name, channel.id);
+  });
 });
  
 client.once("ready", () => {
