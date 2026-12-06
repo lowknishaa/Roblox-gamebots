@@ -18,7 +18,7 @@ client.on("guildMemberAdd", async (member) => {
   const channel = member.guild.channels.cache.find(
     ch => ch.name === "welcome" && ch.isTextBased()
   );
-
+console.log("NEW MEMBER JOINED:", member.user.tag);
   if (!channel) {
     console.log("Welcome channel not found!");
     return;
